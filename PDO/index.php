@@ -1,0 +1,15 @@
+<?php
+
+use Controller\UsuarioController;
+use View\VistaUsuario;
+
+spl_autoload_register(function (string $class) {
+    $path = str_replace("\\", "/", $class) . ".php";
+    $path = 'src/' . $path;
+    require $path;
+});
+
+$vista = new VistaUsuario();
+$controller = new UsuarioController($vista);
+
+echo $controller->mostrarUsuarios();
